@@ -34,7 +34,7 @@ const FOES = {
   moon: { hp: 150, color: 0xc07cff, belly: 0xf4e4ff, feet: 0x7c44c8, deco: 'moon', size: 1.08, speed: 3.5, drops: ['star', 'amethyst'] },
   rock: { hp: 42, color: 0xff9240, belly: 0xffe2b4, feet: 0xc8542a, deco: 'horn', size: 1, speed: 3.4, drops: ['iron', 'gold', 'emerald'] },
 };
-const RULE = { hearts: 5, speed: 9.6, mineTime: .95, oreUnits: 3, oreBack: 20, foeBack: 12, healWait: 7, healEach: 4, kills: 3 };
+const RULE = { hearts: 5, speed: 9.6, mineTime: .95, oreUnits: 3, oreBack: 20, foeBack: 12, healWait: 7, healEach: 4, kills: 3, turns: { stars: 2 } } // turns: いちどに おそってくる かず（ふつうは 1）;
 // ばしょ。need の どれか 1つを もっていると はいれる
 const AREAS = {
   field: { name: 'はじまりの そうげん' }, vault: { name: 'じゅうの ほかんこ' }, mine: { name: 'きらめき こうざん', short: 'きらめき' },

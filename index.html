@@ -6,19 +6,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="format-detection" content="telephone=no">
 <title>クリスタル・ブラスターズ</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <canvas id="cv"></canvas>
 <div id="hud" hidden>
   <div id="nums"></div>
   <div id="tl"><div id="hearts" class="ribbon"></div><div id="bag" class="ribbon"></div></div>
-  <button id="goal"><i id="arrow"><svg viewBox="0 0 24 24"><path d="M12 2 21 13h-5.5v9h-7v-9H3z"/></svg></i><span><b id="gtext"></b><small id="gdist"></small></span></button>
+  <button id="goal"><i id="arrow"><svg viewBox="0 0 24 24"><path d="M12 2 21 13h-5.5v9h-7v-9H3z"/></svg></i><img id="gimg" alt="" hidden><span><b id="gtext"></b><small id="gdist"></small></span></button>
   <div id="tr"><canvas id="map" width="150" height="150"></canvas><div class="mini"><button id="bview">してん<kbd>V</kbd></button><button id="bmute">おと</button></div></div>
   <div id="auto"><button data-go="mine">きらめきへ</button><button data-go="deep">しんそうへ</button><button data-go="stars">ほしふるへ</button><button data-go="forge">ちゅうぞうじょ</button><button data-go="vault">ほかんこ</button><button id="home">きちへ かえる</button></div>
   <div id="guns"></div>
   <button id="use" hidden></button>
   <div id="aim" hidden></div>
+  <div id="tut" hidden><small id="tutn"></small><p id="tutt"></p><button id="tskip">とばす</button></div>
   <div id="stick"><i></i></div>
   <button id="fire">こうげき</button>
   <div id="toast"></div>
@@ -35,6 +36,6 @@
 </div>
 <div id="load">よみこみちゅう…</div>
 <script src="lib/three.min.js"></script>
-<script src="js/data.js?v=8"></script><script src="js/audio.js?v=8"></script><script src="js/models.js?v=8"></script><script src="js/world.js?v=8"></script><script src="js/caves.js?v=8"></script><script src="js/fx.js?v=8"></script><script src="js/guns.js?v=8"></script><script src="js/game.js?v=8"></script><script src="js/ui.js?v=8"></script>
+<script src="js/data.js?v=10"></script><script src="js/audio.js?v=10"></script><script src="js/models.js?v=10"></script><script src="js/world.js?v=10"></script><script src="js/caves.js?v=10"></script><script src="js/fx.js?v=10"></script><script src="js/guns.js?v=10"></script><script src="js/game.js?v=10"></script><script src="js/ui.js?v=10"></script>
 </body>
 </html>
