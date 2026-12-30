@@ -101,7 +101,11 @@ Object.assign(GUN_ART, {
   rainbow: () => { const g = [P(cap(.12, .36), 0xf0ecff, [0, .03, .06], [PI / 2, 0, 0], 1, 0xffffff), ...grip(0xf07cb8, 0xffffff)]; RAINBOW.forEach((c, i) => g.push(hoop(c, -.14 + i * .085, .145 + Math.sin(i / 6 * PI) * .025, .034))); g.push(P(lathe([[.07, 0], [.1, .1], [.17, .2], [.12, .2], [0, .12]]), 0xffffff, [0, .03, .42], [PI / 2, 0, 0]), P(starGeo(.1), 0xffd83c, [0, .27, .04])); return [g, [], 0xffffff]; },
   galaxy: () => { const g = [P(ball(.19, 22, 16), 0x1c1460, [0, .05, -.04], [0, 0, 0], [1, 1, 1.2], 0x6c40d0), P(tor(.29, .024, 8, 40), 0xffd86a, [0, .05, -.04], [PI / 2 - .35, .25, 0]), P(cyl(.08, .13, .36, 16), 0x2c1c80, [0, .05, .3], [PI / 2, 0, 0], 1, 0x8c5cf0), hoop(0xffd86a, .28, .12), P(lathe([[.07, 0], [.12, .08], [.19, .16], [.13, .17], [0, .1]]), 0xffc83c, [0, .05, .44], [PI / 2, 0, 0], 1, 0xfff0a8), P(ball(.08), 0xff8cf4, [0, .05, .55]), ...grip(0x241868, 0xffd86a), P(starGeo(.09), 0xffe05a, [0, .31, -.04])]; const R = rng(3); for (let i = 0; i < 14; i++) { const a = R() * 7, u = R() * 2 - 1, q = Math.sqrt(1 - u * u); g.push(P(ball(.014, 6, 4), 0xffffff, [Math.cos(a) * q * .19, .05 + u * .19, -.04 + Math.sin(a) * q * .228])); } return [g, [...prong(.03, .22, 0xc040d8, 0xffc8ff, -.13, .05, .3), ...prong(.03, .22, 0xc040d8, 0xffc8ff, .13, .05, .3)], 0xff8cf4]; },
 });
-function gunModel(id) { const g = new T3.Group(), A = GUN_ART[id]; if (!A) return g; const [a, b, c] = A(); g.add(mesh(a, MAT.shiny)); if (b.length) g.add(mesh(b, MAT.crystal, false)); if (b.length || c) { const s = glow(c || 0x5affb4, id === 'galaxy' ? 1.3 : .9, .4); s.position.set(0, .03, .45); g.add(s); } return g; }
+// おなじ かたちは 1つだけ つくって つかいまわす（メモリが ふえつづけない ように）
+const CACHE = {}, reuse = (k, make) => (CACHE[k] ||= make()).clone(true);
+const gunModel = id => reuse('gun_' + id, () => makeGun(id));
+function foeModel(kind) { const root = reuse('foe_' + kind, () => makeFoe(kind)), [body, ...feet] = root.children; return { root, body, feet }; }
+function makeGun(id) { const g = new T3.Group(), A = GUN_ART[id]; if (!A) return g; const [a, b, c] = A(); g.add(mesh(a, MAT.shiny)); if (b.length) g.add(mesh(b, MAT.crystal, false)); if (b.length || c) { const s = glow(c || 0x5affb4, id === 'galaxy' ? 1.3 : .9, .4); s.position.set(0, .03, .45); g.add(s); } return g; }
 const pickaxe = () => mesh([P(cyl(.04, .05, .95, 8), 0x9a6238, [0, .3, 0], [0, 0, 0], 1, 0xc88a52), P(tor(.42, .06, 8, 16, PI * .7), 0x8fa2b6, [0, .42, 0], [0, PI / 2, PI * .15], [1, 1, 1], 0xe8f2fa)], MAT.shiny);
 
 // ── しゅじんこう（めいさいふく） ──
@@ -120,7 +124,7 @@ function playerModel() {
 }
 
 // ── モンスター（かおも からだも あしも まるい） ──
-function foeModel(kind) { const F = FOES[kind], g = new T3.Group(), b = new T3.Group(), lt = new T3.Color(F.color).lerp(new T3.Color(0xffffff), .3).getHex(), dk = 0x2a1a2a, p = [P(ball(.72, 26, 18), F.color, [0, .85, 0], [0, 0, 0], [1, .95, .96], lt), P(ball(.52, 18, 13), F.belly, [0, .68, .26], [0, 0, 0], [.95, .8, .9])];
+function makeFoe(kind) { const F = FOES[kind], g = new T3.Group(), b = new T3.Group(), lt = new T3.Color(F.color).lerp(new T3.Color(0xffffff), .3).getHex(), dk = 0x2a1a2a, p = [P(ball(.72, 26, 18), F.color, [0, .85, 0], [0, 0, 0], [1, .95, .96], lt), P(ball(.52, 18, 13), F.belly, [0, .68, .26], [0, 0, 0], [.95, .8, .9])];
   for (const s of [-1, 1]) p.push(P(ball(.17, 14, 11), 0xffffff, [s * .24, 1.05, .56], [0, 0, 0], [.95, 1.15, .6]), P(ball(.1, 12, 9), dk, [s * .22, 1.04, .655], [0, 0, 0], [1, 1.2, .5]), P(ball(.035, 7, 6), 0xffffff, [s * .22 + .035, 1.1, .7]), P(ball(.09, 9, 7), 0xff7a90, [s * .44, .86, .54], [0, 0, 0], [1, .6, .45]), P(ball(.17, 12, 9), F.color, [s * .7, .75, .12], [0, 0, s * .5], [.8, 1.2, .8], lt));
   p.push(P(ball(.1, 10, 8), 0x8a2c48, [0, .83, .655], [0, 0, 0], [1.1, .7, .4]));
   if (F.deco === 'sprout') p.push(P(cyl(.03, .04, .3, 8), 0x5aa83a, [0, 1.6, 0]), P(ball(.2, 10, 7), 0x7cd04a, [.17, 1.78, 0], [0, 0, .4], [1, .3, .6]), P(ball(.2, 10, 7), 0x7cd04a, [-.17, 1.78, 0], [0, 0, -.4], [1, .3, .6]));
@@ -130,4 +134,4 @@ function foeModel(kind) { const F = FOES[kind], g = new T3.Group(), b = new T3.G
   if (F.deco === 'fire') for (const s of [-1, 0, 1]) p.push(P(cone(.19, .62 - Math.abs(s) * .15, 9), 0xff8a1c, [s * .25, 1.68 - Math.abs(s) * .16, 0], [0, 0, -s * .35], 1, 0xffec6a));
   if (F.deco === 'star') p.push(P(cyl(.03, .04, .35, 8), 0xe08a28, [0, 1.65, 0]), P(starGeo(.26), 0xff9a2c, [0, 2, 0], [0, 0, 0], 1, 0xfff07a));
   if (F.deco === 'moon') for (const s of [-1, 1]) p.push(P(cyl(.025, .035, .4, 8), 0x7c44c8, [s * .22, 1.68, 0], [0, 0, -s * .4]), P(ball(.12, 12, 9), 0xfff07a, [s * .31, 1.9, 0]));
-  b.add(mesh(p)); g.add(b); const feet = [-1, 1].map(s => { const f = mesh([P(ball(.24, 14, 10), F.feet, [0, .16, .06], [0, 0, 0], [1, .72, 1.25])]); f.position.x = s * .32; g.add(f); return f; }); g.scale.setScalar(F.size); return { root: g, body: b, feet }; }
+  b.add(mesh(p)); g.add(b); [-1, 1].forEach(s => { const f = mesh([P(ball(.24, 14, 10), F.feet, [0, .16, .06], [0, 0, 0], [1, .72, 1.25])]); f.position.x = s * .32; g.add(f); }); g.scale.setScalar(F.size); return g; }
