@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="format-detection" content="telephone=no">
+<title>クリスタル・ブラスターズ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud" hidden>
+  <div id="nums"></div>
+  <div id="tl"><div id="hearts" class="ribbon"></div><div id="bag" class="ribbon"></div></div>
+  <button id="goal"><i id="arrow"><svg viewBox="0 0 24 24"><path d="M12 2 21 13h-5.5v9h-7v-9H3z"/></svg></i><span><b id="gtext"></b><small id="gdist"></small></span></button>
+  <div id="tr"><canvas id="map" width="150" height="150"></canvas><div class="mini"><button id="bview">してん<kbd>V</kbd></button><button id="bmute">おと</button></div></div>
+  <div id="auto"><button data-go="mine">きらめきへ</button><button data-go="deep">しんそうへ</button><button data-go="stars">ほしふるへ</button><button data-go="forge">ちゅうぞうじょ</button><button data-go="vault">ほかんこ</button><button id="home">きちへ かえる</button></div>
+  <div id="guns"></div>
+  <button id="use" hidden></button>
+  <div id="aim" hidden></div>
+  <div id="stick"><i></i></div>
+  <button id="fire">こうげき</button>
+  <div id="toast"></div>
+  <div id="hurt"></div>
+</div>
+<div id="fade"><b></b></div>
+<div id="panel" class="ov" hidden></div>
+<div id="title" class="ov">
+  <h1><span>クリスタル</span><span>ブラスターズ</span></h1>
+  <button id="go" class="big">ぼうけんに でかける！</button>
+  <button id="reset" class="sub" hidden>さいしょから あそぶ</button>
+  <div class="how pc"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>あるく</span><span>マウスを おしながら うごかす：みまわす</span><span>クリック・<kbd>スペース</kbd>こうげき</span><span><kbd>E</kbd>ほる・つかう</span></div>
+  <div class="how sp"><span>ひだりを なぞる：あるく</span><span>みぎを なぞる：みまわす</span></div>
+</div>
+<div id="load">よみこみちゅう…</div>
+<script src="lib/three.min.js"></script>
+<script src="js/data.js?v=8"></script><script src="js/audio.js?v=8"></script><script src="js/models.js?v=8"></script><script src="js/world.js?v=8"></script><script src="js/caves.js?v=8"></script><script src="js/fx.js?v=8"></script><script src="js/guns.js?v=8"></script><script src="js/game.js?v=8"></script><script src="js/ui.js?v=8"></script>
+</body>
+</html>
